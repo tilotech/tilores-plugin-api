@@ -69,11 +69,6 @@ func (p *proxy) Disassemble(ctx context.Context, input *DisassembleInput) (*Disa
 	return response, nil
 }
 
-func (p *proxy) RemoveConnectionBan(ctx context.Context, input *RemoveConnectionBanInput) error {
-	var response any
-	return p.client.Call(ctx, removeConnectionBanMethod, input, response)
-}
-
 func (p *proxy) Search(ctx context.Context, input *SearchInput) (*SearchOutput, error) {
 	response := &SearchOutput{}
 	err := p.client.Call(ctx, searchMethod, input, response)

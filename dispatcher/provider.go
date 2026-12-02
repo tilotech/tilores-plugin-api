@@ -24,7 +24,6 @@ const (
 	submitMethod                        = "/submit"
 	submitWithPreviewMethod             = "/submit-with-preview"
 	disassembleMethod                   = "/disassemble"
-	removeConnectionBanMethod           = "/removeconnectionban"
 	searchMethod                        = "/search"
 	assemblyStatusMethod                = "/assembly-status"
 	reviewCasesMethod                   = "/review-cases"
@@ -49,8 +48,6 @@ func (p *provider) Provide(method string) (plugin.RequestParameter, plugin.Invok
 		return &SubmitWithPreviewInput{}, p.SubmitWithPreview, nil
 	case disassembleMethod:
 		return &DisassembleInput{}, p.Disassemble, nil
-	case removeConnectionBanMethod:
-		return &RemoveConnectionBanInput{}, p.RemoveConnectionBan, nil
 	case searchMethod:
 		return &SearchInput{}, p.Search, nil
 	case assemblyStatusMethod:
@@ -93,10 +90,6 @@ func (p *provider) SubmitWithPreview(ctx context.Context, params plugin.RequestP
 
 func (p *provider) Disassemble(ctx context.Context, params plugin.RequestParameter) (any, error) {
 	return p.impl.Disassemble(ctx, params.(*DisassembleInput))
-}
-
-func (p *provider) RemoveConnectionBan(ctx context.Context, params plugin.RequestParameter) (any, error) {
-	return nil, p.impl.RemoveConnectionBan(ctx, params.(*RemoveConnectionBanInput))
 }
 
 func (p *provider) Search(ctx context.Context, params plugin.RequestParameter) (any, error) {
