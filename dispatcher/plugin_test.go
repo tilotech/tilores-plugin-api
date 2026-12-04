@@ -2,7 +2,6 @@ package dispatcher_test
 
 import (
 	"context"
-	"fmt"
 	"testing"
 	"time"
 
@@ -83,7 +82,6 @@ func TestPlugin(t *testing.T) {
 		RecordIDs: []string{
 			"12345",
 		},
-		CreateConnectionBan: true,
 		Meta: &dispatcher.DisassembleMeta{
 			User:   "someUser",
 			Reason: "someReason",
@@ -93,18 +91,6 @@ func TestPlugin(t *testing.T) {
 	assert.NoError(t, err)
 	assert.True(t, disassembleOutput.Triggered)
 	assert.Equal(t, "review:someUser:1", pluginImpl.disassembleLock)
-
-	err = dsp.RemoveConnectionBan(context.Background(), &dispatcher.RemoveConnectionBanInput{
-		Reference: "123123",
-		EntityID:  "someID",
-		Others:    []string{"someOtherID"},
-		Meta: dispatcher.RemoveConnectionBanMeta{
-			User:   "someUser",
-			Reason: "someReason",
-		},
-	})
-	assert.Error(t, err)
-	assert.Equal(t, "forced remove connection ban error", err.Error())
 
 	assemblyStatusOutput, err := dsp.AssemblyStatus(context.Background())
 	require.NoError(t, err)
@@ -337,10 +323,6 @@ func (d *testDispatcher) Disassemble(_ context.Context, input *dispatcher.Disass
 	return &dispatcher.DisassembleOutput{
 		Triggered: true,
 	}, nil
-}
-
-func (d *testDispatcher) RemoveConnectionBan(_ context.Context, _ *dispatcher.RemoveConnectionBanInput) error {
-	return fmt.Errorf("forced remove connection ban error")
 }
 
 func (d *testDispatcher) AssemblyStatus(_ context.Context) (*dispatcher.AssemblyStatusOutput, error) {

@@ -22,7 +22,6 @@ type Dispatcher interface {
 	SubmitWithPreview(ctx context.Context, input *SubmitWithPreviewInput) (*SubmitWithPreviewOutput, error)
 	Search(ctx context.Context, input *SearchInput) (*SearchOutput, error)
 	Disassemble(ctx context.Context, input *DisassembleInput) (*DisassembleOutput, error)
-	RemoveConnectionBan(ctx context.Context, input *RemoveConnectionBanInput) error
 	AssemblyStatus(ctx context.Context) (*AssemblyStatusOutput, error)
 	ReviewCases(ctx context.Context, input *ReviewCasesInput) (*ReviewCasesOutput, error)
 	CreateReviewCase(ctx context.Context, input *CreateReviewCaseInput) (*CreateReviewCaseOutput, error)
@@ -133,11 +132,10 @@ type SubmitWithPreviewOutput struct {
 // affected entity, e.g. an ongoing review, to hand it over. The lock is released
 // when the disassembly has been applied.
 type DisassembleInput struct {
-	Edges               []DisassembleEdge `json:"edges"`
-	RecordIDs           []string          `json:"recordIDs"`
-	CreateConnectionBan bool              `json:"createConnectionBan"`
-	Meta                *DisassembleMeta  `json:"meta"`
-	Lock                string            `json:"lock"`
+	Edges     []DisassembleEdge `json:"edges"`
+	RecordIDs []string          `json:"recordIDs"`
+	Meta      *DisassembleMeta  `json:"meta"`
+	Lock      string            `json:"lock"`
 }
 
 // DisassembleEdge represents a single edge to be removed
@@ -156,20 +154,6 @@ type DisassembleMeta struct {
 // remaining entity ids
 type DisassembleOutput struct {
 	Triggered bool `json:"triggered"`
-}
-
-// RemoveConnectionBanInput contains the data required to remove a connection ban
-type RemoveConnectionBanInput struct {
-	Reference string                  `json:"reference"`
-	EntityID  string                  `json:"entityID"`
-	Others    []string                `json:"others"`
-	Meta      RemoveConnectionBanMeta `json:"meta"`
-}
-
-// RemoveConnectionBanMeta provides information who and why the connection ban was removed
-type RemoveConnectionBanMeta struct {
-	User   string `json:"user"`
-	Reason string `json:"reason"`
 }
 
 // AssemblyStatusOutput provides information about the current assembly status.
